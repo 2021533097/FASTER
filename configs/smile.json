@@ -1,0 +1,9 @@
+{
+  "image": "examples/face.png",
+  "source_prompt": "A serious man.",
+  "prompt": "A smiling man.",
+  "faster": {
+    "iterations": 20, "steps": 16, "tau": 0.0125, "alpha_tau2": 1,
+    "c_r": 0, "c_p": 0, "c_e": 20, "window": [0.55, 0.70]
+  }
+}
