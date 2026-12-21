@@ -29,7 +29,7 @@ class SD15:
         self.alphas = schedule.alphas_cumprod.cuda()
         stride = len(self.alphas) // self.steps
         self.times = torch.arange(len(self.alphas) - 1, 0, -stride, device="cuda")
-        # ITOC indexes a schedule with a clean state at position zero.
+        # Map ITOC's one-based timesteps to zero-based alpha indices.
         alpha = self.alphas[self.times - 1]
         self.a = torch.cat([alpha, schedule.final_alpha_cumprod.cuda().view(1)])
         self.ratio = self.a[:-1] / self.a[1:]

@@ -48,7 +48,7 @@ def faster(
         ],
         capturable=device.type == "cuda",
     )
-    # Keep the controller, prior and editing draws independent.
+    # Prior and edit queries leave the controller's random stream unchanged.
     rng = torch.Generator(device=device).manual_seed(seed)
     prior_rng = torch.Generator(device=device).manual_seed(seed + 3000 if c_e else seed)
     edit_rng = torch.Generator(device=device).manual_seed(seed + 2000)
@@ -66,7 +66,7 @@ def faster(
             if not torch.isfinite(target).all():
                 continue
 
-        # Both RAM updates use the latest endpoint and four independent bridges.
+        # Each controller update draws four bridges to the same endpoint.
         for _ in range(2):
             t = torch.rand(4, 1, 1, 1, device=device, generator=rng)
             eps = torch.randn(4, *z.shape[1:], device=device, generator=rng)
@@ -77,7 +77,7 @@ def faster(
             loss.backward()
             optimizer.step()
 
-    # Editing checkpoints use the same Brownian path at every iteration count.
+    # Fix the final Brownian path across Editing Term iteration counts.
     if c_e:
         rng = torch.Generator(device=device).manual_seed(seed + 5000)
     return source + rollout(field, tau, steps, rng)

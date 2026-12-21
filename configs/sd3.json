@@ -1,6 +1,6 @@
 {
   "human": {
-    "faster": {"iterations": 20, "steps": 28, "tau": 0.0125, "alpha_tau2": 1, "c_r": 320, "c_p": 0},
+    "faster": {"iterations": 20, "steps": 16, "tau": 0.0125, "alpha_tau2": 1, "c_r": 320, "c_p": 0},
     "itoc": {"iterations": 15, "weight": 500, "lr": 0.005, "depth": 0.7},
     "ga": {"iterations": 100, "lr": 2},
     "dps": {"depth": 0.7, "rho": 5},
@@ -9,7 +9,7 @@
     "mpgd": {"depth": 0.7, "strength": 1}
   },
   "style": {
-    "faster": {"iterations": 20, "steps": 28, "tau": 0.0125, "alpha_tau2": 0.01, "c_r": 5120, "c_p": 0},
+    "faster": {"iterations": 20, "steps": 16, "tau": 0.0125, "alpha_tau2": 0.01, "c_r": 5120, "c_p": 0},
     "itoc": {"iterations": 15, "weight": 1000, "lr": 0.005, "depth": 0.7},
     "ga": {"iterations": 100, "lr": 3},
     "dps": {"depth": 0.7, "rho": 50},
@@ -18,7 +18,7 @@
     "mpgd": {"depth": 0.7, "strength": 12}
   },
   "counterfactual": {
-    "faster": {"iterations": 20, "steps": 28, "tau": 0.0125, "alpha_tau2": 1, "c_r": 20480, "c_p": 0},
+    "faster": {"iterations": 20, "steps": 16, "tau": 0.0125, "alpha_tau2": 1, "c_r": 20480, "c_p": 0},
     "itoc": {"iterations": 15, "weight": 200, "lr": 0.005, "depth": 0.7},
     "ga": {"iterations": 100, "lr": 1},
     "dps": {"depth": 0.7, "rho": 7},
@@ -27,7 +27,7 @@
     "mpgd": {"depth": 0.7, "strength": 7}
   },
   "face": {
-    "faster": {"iterations": 20, "steps": 28, "tau": 0.0125, "alpha_tau2": 1, "c_r": 20480, "c_p": 0.1},
+    "faster": {"iterations": 20, "steps": 16, "tau": 0.0125, "alpha_tau2": 1, "c_r": 20480, "c_p": 0.1},
     "itoc": {"iterations": 15, "weight": 1000, "lr": 0.005, "depth": 0.7},
     "ga": {"iterations": 100, "lr": 1.5},
     "dps": {"depth": 0.7, "rho": 75},
@@ -36,6 +36,6 @@
     "mpgd": {"depth": 0.7, "strength": 10}
   },
   "edit": {
-    "faster": {"iterations": 40, "steps": 28, "tau": 0.00125, "alpha_tau2": 1, "c_r": 0, "c_p": 0, "c_e": 250, "window": [0.75, 0.9]}
+    "faster": {"iterations": 40, "steps": 16, "tau": 0.00125, "alpha_tau2": 1, "c_r": 0, "c_p": 0, "c_e": 250, "window": [0.75, 0.9]}
   }
 }

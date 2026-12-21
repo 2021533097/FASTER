@@ -12,9 +12,9 @@ Edit a single image with FASTER, ITOC, latent gradient ascent (GA), DPS, FreeDoM
 
 ## Install
 
-Use Linux, Git, Python 3.12 with `venv`, and an NVIDIA GPU with a driver compatible with CUDA 12.8. We tested [PyTorch 2.9.1](https://pytorch.org/get-started/previous-versions/) on a 24 GB RTX 4090 D. SD3 needs more memory than SD1.5, especially with ITOC. Use `nvidia-smi` to check free VRAM before running.
+Use Linux, Git, Python 3.12 with `venv`, and an NVIDIA GPU with a driver compatible with CUDA 12.8. We tested [PyTorch 2.9.1](https://pytorch.org/get-started/previous-versions/) on a 24 GB RTX 4090 D. SD3 needs more memory than SD1.5, especially with ITOC.
 
-Clone the repository with a GitHub account that has access. Run the examples from the repository root.
+Run the examples from the repository root.
 
 ```bash
 git clone https://github.com/2021533097/FASTER.git
@@ -26,11 +26,11 @@ python -m pip check
 python -c "import torch; print(torch.__version__, torch.version.cuda); assert torch.cuda.is_available(), 'CUDA unavailable'"
 ```
 
-If you already use `uv`, you can run `uv pip install -r requirements.txt` for the installation step in the activated environment. Keep the dependency and CUDA checks above.
+With `uv`, use `uv pip install -r requirements.txt` in the activated environment.
 
 ## Quick start
 
-With internet access the examples fetch the models on first use. For ModelScope or offline use, follow [Download weights](#download-weights) and [Run with local weights](#run-with-local-weights).
+The examples download models on first use. For ModelScope or offline use, see [Download weights](#download-weights) and [Run with local weights](#run-with-local-weights).
 
 ### Reward-guided editing (SD1.5)
 
@@ -38,7 +38,7 @@ With internet access the examples fetch the models on first use. For ModelScope 
 python run.py --image examples/face.png --prompt "A smiling man."
 ```
 
-This optimizes the face CLIP reward and saves `outputs/sd15_face_faster.png`. Set `--output path/to/edit.png` to keep a separate result. Repeating a command overwrites its output.
+This optimizes the face CLIP reward and saves `outputs/sd15_face_faster.png`. Use `--output path/to/edit.png` to save a separate result.
 
 ### Smile demo (SD3 Editing Term)
 
@@ -78,11 +78,7 @@ python run.py --task style --image examples/nature.png \
 python run.py --task counterfactual --image examples/ladybug.png --target-class 321
 ```
 
-`--target-class` takes a zero-based ImageNet index (0–999). Input images are resized to the model's square resolution. Defaults are in [sd15.json](configs/sd15.json) and [sd3.json](configs/sd3.json). Set `--seed` to change the random seed (default 0). For FASTER, ITOC and GA, `--iterations` overrides the number of outer iterations.
-
-FASTER uses 16 simulation steps on SD1.5 and 28 on SD3 for the four reward tasks. For `face`, the default reward weight `face.faster.c_r` is 1280 on SD1.5 and 20480 on SD3.
-
-FASTER derives a per-image seed from the base seed and the input filename stem for reward tasks. Use `--item-id face` to keep the example's seed if you rename `face.png`. Editing Term runs use the base seed directly. GPU results can vary slightly between runs.
+`--target-class` takes a zero-based ImageNet index (0–999).
 
 ### FASTER Editing Term
 
@@ -94,9 +90,22 @@ python run.py --method faster --model sd3 --task edit --image examples/face.png 
     --prompt "A portrait of a man with a beard wearing black sunglasses."
 ```
 
+## Default settings
+
+| Model | Image size | FASTER SDE steps per rollout | Baseline scheduler steps |
+| --- | --- | --- | --- |
+| [SD1.5](configs/sd15.json) | 512×512 | 16 | 50 |
+| [SD3](configs/sd3.json) | 768×768 | 16 | 28 |
+
+FASTER uses the same step count for each rollout and the final sample. On the four reward tasks, it runs 20 outer iterations with two controller updates each. Use `--iterations` to change the iteration count for FASTER, ITOC or GA.
+
+For inversion-based baselines, the inversion depth determines how much of the schedule is used. TFG clips each image's guidance gradients to an L2 norm of at most 1 before weighting.
+
+`--seed` defaults to 0. For reward tasks, FASTER combines this seed with the input filename stem. Use `--item-id` to specify a fixed image ID. Editing Term runs use the seed directly.
+
 ## Download weights
 
-Choose **one hub** and download only the backbone and reward for your task. Both columns provide the same weight files used here. Follow the model provider's license and access requirements.
+Download the backbone and reward model for your task from either hub. Follow the model provider's license and access requirements.
 
 | Component | Hugging Face | ModelScope | Local path |
 | --- | --- | --- | --- |
@@ -190,7 +199,7 @@ echo "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836  weights/
 
 ## Run with local weights
 
-Pass the backbone directory to `--model-path` and the reward file or directory to `--reward-path`. Pick the example that matches your downloads. To switch a reward task to SD3, use `--model sd3` and point `--model-path` to the SD3 directory. For a baseline, add `--method` and its name to any reward task.
+Pass the backbone directory to `--model-path` and the reward file or directory to `--reward-path`. For SD3, use `--model sd3 --model-path weights/sd3`. Add `--method` to select a baseline for a reward task.
 
 ```bash
 export HF_HUB_OFFLINE=1

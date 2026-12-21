@@ -31,8 +31,8 @@ def parse_args():
     p.add_argument("--model-path", help="Local Diffusers model directory")
     p.add_argument("--reward-path", help="Local reward checkpoint or directory (see README)")
     p.add_argument("--iterations", type=int, help="Override the iteration count for FASTER, ITOC or GA")
-    p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--item-id", help="Benchmark image ID for FASTER (default: input filename stem)")
+    p.add_argument("--seed", type=int, default=0, help="Base random seed (default: 0)")
+    p.add_argument("--item-id", help="Image ID for FASTER reward tasks (default: input filename stem)")
     p.add_argument(
         "--output", type=Path, help="Output image path (default: outputs/<model>_<task>_<method>.png)"
     )
