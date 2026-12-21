@@ -99,7 +99,7 @@ python run.py --method faster --model sd3 --task edit --image examples/face.png 
 
 FASTER uses the same step count for each rollout and the final sample. On the four reward tasks, it runs 20 outer iterations with two controller updates each. Use `--iterations` to change the iteration count for FASTER, ITOC or GA.
 
-For inversion-based baselines, the inversion depth determines how much of the schedule is used. TFG clips each image's guidance gradients to an L2 norm of at most 1 before weighting.
+For inversion-based baselines, the inversion depth determines how much of the schedule is used.
 
 `--seed` defaults to 0. For reward tasks, FASTER combines this seed with the input filename stem. Use `--item-id` to specify a fixed image ID. Editing Term runs use the seed directly.
 
